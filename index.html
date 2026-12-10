@@ -1,0 +1,353 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7e8e8">
+  <title>Happy Anniversary ❤️</title>
+  <meta name="description" content="A little anniversary surprise made with love.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Great+Vibes&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient background layers -->
+  <div class="bg-blush" aria-hidden="true">
+    <span class="bg-orb orb-a"></span>
+    <span class="bg-orb orb-b"></span>
+    <span class="bg-orb orb-c"></span>
+  </div>
+  <div class="heart-particles" id="heartParticles" aria-hidden="true"></div>
+
+  <!-- Floating music player (shown after unlock) -->
+  <div class="music-player" id="musicPlayer" aria-label="เครื่องเล่นเพลง">
+    <button class="music-toggle" id="musicToggle" type="button" aria-label="เล่นเพลง" aria-pressed="false">
+      <span class="music-icon-wrap" id="musicIconWrap" aria-hidden="true">
+        <svg class="music-icon icon-note" id="iconNote" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="7" cy="18" r="2"></circle>
+          <circle cx="19" cy="16" r="2"></circle>
+        </svg>
+        <span class="equalizer" id="equalizer">
+          <span></span><span></span><span></span><span></span>
+        </span>
+      </span>
+    </button>
+    <div class="music-meta">
+      <p class="music-label">Our song</p>
+      <p class="music-title" id="musicTitle">รักแรกพบ</p>
+      <p class="music-artist" id="musicArtist">Tattoo Colour</p>
+      <p class="music-status" id="musicStatus" role="status" aria-live="polite"></p>
+    </div>
+    <div class="music-volume">
+      <label class="volume-label" for="volumeSlider">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M11 5 6 9H2v6h4l5 4V5z"></path>
+          <path d="M15 9a4 4 0 0 1 0 6"></path>
+          <path d="M18.5 5.5a8 8 0 0 1 0 13"></path>
+        </svg>
+        <span class="sr-only">ปรับระดับเสียง</span>
+      </label>
+      <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="70" aria-label="ระดับเสียง">
+    </div>
+  </div>
+
+  <main class="app" id="app">
+    <!-- 1. Password screen -->
+    <section class="scene scene-lock active" id="scene-lock" data-scene="lock">
+      <div class="scene-inner lock-inner">
+        <p class="eyebrow">A little surprise for you</p>
+        <div class="lock-card">
+          <div class="lock-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              <rect x="5" y="11" width="14" height="10" rx="2.2"></rect>
+              <path d="M12 15v2"></path>
+            </svg>
+          </div>
+          <p class="lock-tag">For someone special</p>
+          <h1 class="lock-title">ใส่รหัสของเรา</h1>
+          <p class="lock-sub">รหัสคือวันที่พิเศษของเรานะ</p>
+          <form class="lock-form" id="lockForm" autocomplete="off">
+            <label class="sr-only" for="passcodeInput">รหัสผ่าน</label>
+            <div class="passcode-field">
+              <input id="passcodeInput" class="passcode-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="• • • •" aria-describedby="lockError">
+              <button type="button" class="peek-btn" id="peekBtn" aria-label="แสดงรหัส" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path>
+                  <circle cx="12" cy="12" r="2.7"></circle>
+                </svg>
+              </button>
+            </div>
+            <p class="lock-error" id="lockError" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn-primary" id="unlockBtn">
+              <span>เปิดของขวัญ</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </button>
+          </form>
+          <p class="lock-hint">ใบ้: ลองใส่ <span class="hint-pill">1009</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Welcome screen -->
+    <section class="scene" id="scene-welcome" data-scene="welcome">
+      <div class="scene-inner welcome-inner">
+        <p class="eyebrow">Hi, my favorite person</p>
+        <div class="welcome-card">
+          <div class="welcome-sparkle" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <p class="welcome-small">มีบางอย่างอยากบอก...</p>
+          <h2 class="welcome-title">Hello!</h2>
+          <p class="welcome-question">วันนี้วันอะไรนะ?</p>
+          <p class="welcome-note">ลองกดดูสิ มีเรื่องอยากให้เธออ่าน <span class="inline-heart" aria-hidden="true">♡</span></p>
+          <button type="button" class="btn-primary" id="toLetterBtn">
+            <span>เปิดอ่านเลย</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Anniversary letter -->
+    <section class="scene" id="scene-letter" data-scene="letter">
+      <div class="scene-inner letter-inner">
+        <div class="section-heading">
+          <p class="eyebrow">From my heart</p>
+          <h2 class="section-title">ถึงคนพิเศษของเรา</h2>
+          <p class="section-sub">จดหมายเล็ก ๆ จากใจ</p>
+        </div>
+        <article class="letter-card">
+          <div class="letter-paper" aria-hidden="true">
+            <span class="paper-tape tape-left"></span>
+            <span class="paper-tape tape-right"></span>
+          </div>
+          <div class="letter-top">
+            <span class="letter-stamp" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </span>
+            <p class="letter-date">Happy Anniversary</p>
+          </div>
+          <!--
+            IMPORTANT: Preserve the original Thai anniversary message exactly as provided.
+            Edit the message inside the element below (id="letterMessage").
+            Keep the text exactly as the original message.
+          -->
+          <div class="letter-message" id="letterMessage">
+            <p>สุขสันต์วันครบรอบนะ 🤍</p>
+            <p>ขอบคุณที่อยู่ข้างกันในทุกวัน ทั้งวันที่ยิ้มได้ง่าย ๆ และวันที่เหนื่อยมาก ๆ แค่มีเธออยู่ตรงนี้ ทุกอย่างก็อบอุ่นขึ้นเสมอ</p>
+            <p>ทุกช่วงเวลาที่ได้ใช้ร่วมกันเป็นความทรงจำที่มีค่ามากจริง ๆ ไม่ว่าจะเป็นเรื่องเล็กหรือเรื่องธรรมดา แต่มันพิเศษเพราะมีเธออยู่ในนั้น</p>
+            <p>อยากให้เราจับมือกันแบบนี้ไปนาน ๆ สร้างเรื่องราวดี ๆ และเก็บความทรงจำสวย ๆ ไปด้วยกันอีกเยอะ ๆ เลยนะ</p>
+            <p class="letter-sign">รักเธอเสมอ ♡</p>
+          </div>
+          <div class="letter-footer">
+            <span class="letter-from">with all my love</span>
+          </div>
+        </article>
+        <div class="section-actions">
+          <button type="button" class="btn-primary" id="toMemoriesBtn">
+            <span>ดูความทรงจำของเรา</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Our Memories -->
+    <section class="scene" id="scene-memories" data-scene="memories">
+      <div class="scene-inner memories-inner">
+        <div class="section-heading">
+          <p class="eyebrow">Our Memories</p>
+          <h2 class="section-title">Our Memories <span class="title-heart" aria-hidden="true">❤️</span></h2>
+          <p class="section-sub">8 little moments, countless beautiful memories.</p>
+          <p class="section-sub section-sub-soft">Every picture reminds me how lucky I am to have you.</p>
+        </div>
+
+        <div class="scrapbook" id="scrapbook">
+          <figure class="memory-card polaroid tilt-left" data-index="0">
+            <button class="photo-btn" type="button" data-lightbox="public/images/IMG_8882.jpeg" data-caption="One of my favorite moments ❤️" aria-label="เปิดรูปภาพ: One of my favorite moments">
+              <span class="photo-frame">
+                <img src="public/images/IMG_8882.jpeg" alt="ความทรงจำของเรา ภาพที่ 1" loading="lazy" draggable="false">
+              </span>
+            </button>
+            <figcaption class="polaroid-caption">
+              <span class="caption-text">One of my favorite moments ❤️</span>
+            </figcaption>
+            <span class="polaroid-tape" aria-hidden="true"></span>
+            <span class="card-heart" aria-hidden="true">♡</span>
+          </figure>
+
+          <figure class="memory-card photo-card tilt-right" data-index="1">
+            <button class="photo-btn" type="button" data-lightbox="public/images/IMG_9171.jpeg" data-caption="Every moment with you is special." aria-label="เปิดรูปภาพ: Every moment with you is special">
+              <span class="photo-frame">
+                <img src="public/images/IMG_9171.jpeg" alt="ความทรงจำของเรา ภาพที่ 2" loading="lazy" draggable="false">
+              </span>
+            </button>
+            <figcaption class="polaroid-caption">
+              <span class="caption-text">Every moment with you is special.</span>
+            </figcaption>
+            <span class="card-heart" aria-hidden="true">♥</span>
+          </figure>
+
+          <figure class="memory-card polaroid tilt-left-soft" data-index="2">
+            <button class="photo-btn" type="button" data-lightbox="public/images/IMG_5291.jpeg" data-caption="Little memories, big happiness." aria-label="เปิดรูปภาพ: Little memories, big happiness">
+              <span class="photo-frame">
+                <img src="public/images/IMG_5291.jpeg" alt="ความทรงจำของเรา ภาพที่ 3" loading="lazy" draggable="false">
+              </span>
+            </button>
+            <figcaption class="polaroid-caption">
+              <span class="caption-text">Little memories, big happiness.</span>
+            </figcaption>
+            <span class="polaroid-tape tape-pink" aria-hidden="true"></span>
+          </figure>
+
+          <figure class="memory-card photo-card tilt-right-soft" data-index="3">
+            <button class="photo-btn" type="button" data-lightbox="public/images/IMG_2583.jpeg" data-caption="I want to make more memories with you." aria-label="เปิดรูปภาพ: I want to make more memories with you">
+              <span class="photo-frame">
+                <img src="public/images/IMG_2583.jpeg" alt="ความทรงจำของเรา ภาพที่ 4" loading="lazy" draggable="false">
+              </span>
+            </button>
+            <figcaption class="polaroid-caption">
+              <span class="caption-text">I want to make more memories with you.</span>
+            </figcaption>
+            <span class="card-heart" aria-hidden="true">♡</span>
+          </figure>
+
+          <figure class="memory-card polaroid tilt-right" data-index="4">
+            <button class="photo-btn" type="button" data-lightbox="public/images/IMG_5232.jpeg" data-caption="My heart feels at home with you." aria-label="เปิดรูปภาพ: My heart feels at home with you">
+              <span class="photo-frame">
+                <img src="public/images/IMG_5232.jpeg" alt="ความทรงจำของเรา ภาพที่ 5" loading="lazy" draggable="false">
+              </span>
+            </button>
+            <figcaption class="polaroid-caption">
+              <span class="caption-text">My heart feels at home with you.</span>
+            </figcaption>
+            <span class="polaroid-tape" aria-hidden="true"></span>
+          </figure>
+
+          <figure class="memory-card photo-card tilt-left" data-index="5">
+            <button class="photo-btn" type="button" data-lightbox="public/images/IMG_4047.jpeg" data-caption="Every smile of yours means so much to me." aria-label="เปิดรูปภาพ: Every smile of yours means so much to me">
+              <span class="photo-frame">
+                <img src="public/images/IMG_4047.jpeg" alt="ความทรงจำของเรา ภาพที่ 6" loading="lazy" draggable="false">
+              </span>
+            </button>
+            <figcaption class="polaroid-caption">
+              <span class="caption-text">Every smile of yours means so much to me.</span>
+            </figcaption>
+            <span class="card-heart" aria-hidden="true">♥</span>
+          </figure>
+
+          <figure class="memory-card polaroid tilt-left-soft" data-index="6">
+            <button class="photo-btn" type="button" data-lightbox="public/images/IMG_3755.jpeg" data-caption="More adventures, more laughs, more us." aria-label="เปิดรูปภาพ: More adventures, more laughs, more us">
+              <span class="photo-frame">
+                <img src="public/images/IMG_3755.jpeg" alt="ความทรงจำของเรา ภาพที่ 7" loading="lazy" draggable="false">
+              </span>
+            </button>
+            <figcaption class="polaroid-caption">
+              <span class="caption-text">More adventures, more laughs, more us.</span>
+            </figcaption>
+            <span class="polaroid-tape tape-pink" aria-hidden="true"></span>
+            <span class="card-heart" aria-hidden="true">♡</span>
+          </figure>
+
+          <figure class="memory-card photo-card tilt-right-soft" data-index="7">
+            <button class="photo-btn" type="button" data-lightbox="public/images/IMG_3749.jpeg" data-caption="So grateful for every moment together." aria-label="เปิดรูปภาพ: So grateful for every moment together">
+              <span class="photo-frame">
+                <img src="public/images/IMG_3749.jpeg" alt="ความทรงจำของเรา ภาพที่ 8" loading="lazy" draggable="false">
+              </span>
+            </button>
+            <figcaption class="polaroid-caption">
+              <span class="caption-text">So grateful for every moment together.</span>
+            </figcaption>
+            <span class="card-heart" aria-hidden="true">♥</span>
+          </figure>
+        </div>
+
+        <p class="gallery-note">แตะที่รูปเพื่อดูใหญ่ขึ้นนะ (ดูได้ครบทั้ง 8 รูป)</p>
+
+        <div class="memories-closing">
+          <div class="memories-closing-card">
+            <p class="closing-line">นี่เป็นแค่ส่วนหนึ่งของความทรงจำของเรานะ</p>
+            <p class="closing-line">ยังมีอีกหลายเรื่องที่เราอยากทำด้วยกัน</p>
+            <p class="closing-line closing-line-highlight">ขอให้มีรูปของเราเพิ่มขึ้นไปเรื่อย ๆ เลยนะ <span aria-hidden="true">❤️</span></p>
+          </div>
+        </div>
+
+        <div class="section-actions">
+          <button type="button" class="btn-primary" id="toSurpriseBtn">
+            <span>มีเซอร์ไพรส์ท้ายสุด</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Final surprise -->
+    <section class="scene" id="scene-surprise" data-scene="surprise">
+      <div class="scene-inner surprise-inner">
+        <div class="surprise-glow" aria-hidden="true"></div>
+        <p class="eyebrow">One last thing...</p>
+        <div class="surprise-card">
+          <p class="surprise-pre">for you, always</p>
+          <h2 class="surprise-title">
+            <span class="surprise-line">I LOVE YOU</span>
+            <span class="surprise-heart" aria-hidden="true">❤️</span>
+          </h2>
+          <p class="surprise-message">ขอบคุณที่เป็นความสุขให้กันในทุก ๆ วัน</p>
+          <div class="surprise-signature">
+            <span class="sig-line"></span>
+            <span class="sig-text">Happy Anniversary</span>
+            <span class="sig-line"></span>
+          </div>
+          <button type="button" class="btn-secondary" id="replayBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>
+            <span>อ่านอีกครั้ง</span>
+          </button>
+        </div>
+        <div class="floating-hearts-layer" id="floatingHeartsLayer" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="ดูรูปภาพขนาดใหญ่">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-panel" role="document">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="ปิดรูปภาพ">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6 6 18"></path></svg>
+      </button>
+      <div class="lightbox-nav">
+        <button type="button" class="lightbox-arrow" id="lightboxPrev" aria-label="รูปก่อนหน้า">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+        </button>
+        <figure class="lightbox-figure">
+          <img class="lightbox-img" id="lightboxImg" src="" alt="">
+          <figcaption class="lightbox-caption-wrap">
+            <p class="lightbox-caption" id="lightboxCaption"></p>
+            <p class="lightbox-counter" id="lightboxCounter"></p>
+          </figcaption>
+        </figure>
+        <button type="button" class="lightbox-arrow" id="lightboxNext" aria-label="รูปถัดไป">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio (user provides the file at public/music/rak-raek-phop.mp3) -->
+  <audio id="bgMusic" preload="none" loop>
+    <source src="public/music/rak-raek-phop.mp3" type="audio/mpeg">
+  </audio>
+
+  <noscript>
+    <style>.scene{display:none !important;} .no-js-note{display:flex !important;}</style>
+    <div class="no-js-note" style="display:none;min-height:100vh;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:sans-serif;color:#6a4a4a;background:#fff8f7;">
+      <p>หน้านี้ต้องใช้ JavaScript เพื่อแสดงเซอร์ไพรส์นะ 😊</p>
+    </div>
+  </noscript>
+
+  <script src="script.js"></script>
+</body>
+</html>

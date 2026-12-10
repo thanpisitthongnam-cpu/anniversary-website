@@ -1,0 +1,20 @@
+﻿# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Original loose source files (kept locally, duplicates of public/ assets)
+3c5d5d9a-fa39-4ae0-a96e-94a689329b7c.jpg
+46ae4f68-f4a5-4e56-9205-c3d3a001e43d.jpg
+a40435b0-087e-4a1a-a9d0-30fd16cd1bd3.jpg
+1db7a5d2-0d8c-43ca-ae2b-fb6e8c1cf5cf.jpg
+8d104d33-8026-42e8-9e87-cd617046f80d.jpg
+bb3236e6-fe9c-4415-8195-0b3d8f11d17f.jpg
+de5578b4-27ba-4ca9-baef-3253ec1cc60c.jpg
+ChatGPT Image Dec 10, 2026, 10_32_21 AM.jpg
+TATTOO COLOUR X TPO รักแรกพบ LIVE AT PRINCE MAHIDOL HALL.mp3
+
+# temp
+_patch*.js
